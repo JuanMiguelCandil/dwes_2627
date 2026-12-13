@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 class Conexion
 {
-    // Datos de conexión
+    // Constantes de conexión cargadas desde config/configDB.php
     private const HOST = DB_HOST;
     private const USUARIO = DB_USER;
     private const PASSWORD = DB_PASS;
@@ -12,11 +12,9 @@ class Conexion
     private const PUERTO = DB_PORT;
     private const CHARSET = DB_CHARSET;
 
-    // Objeto de conexión
     private ?PDO $conexion = null;
 
-    private string $dsn = 'mysql:host=' . self::HOST . ';dbname=' . self::BASE_DATOS . ';port=' . self::PUERTO . ';charset=' . self::CHARSET;
-
+    // Opciones recomendadas de PDO para excepciones, fetch asociativo y sentencias preparadas reales
     private array $opciones = [
         PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
         PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
@@ -24,22 +22,26 @@ class Conexion
     ];
 
     /**
-     * Constructor: establece la conexión con la base de datos.
+     * Abre la conexión PDO con MySQL.
      */
     public function __construct()
     {
+        $dsn = 'mysql:host=' . self::HOST
+            . ';dbname=' . self::BASE_DATOS
+            . ';charset=' . self::CHARSET
+            . ';port=' . self::PUERTO;
+
         try {
-            // Establecer conexión
             $this->conexion = new PDO(
-                $this->dsn,
+                $dsn,
                 self::USUARIO,
                 self::PASSWORD,
                 $this->opciones
             );
         } catch (PDOException $e) {
-            // Capturar errores de conexión
-            throw new Exception(
-                'Error al conectar con la base de datos: ' . $e->getMessage(),
+            // Se conserva la excepción original como causa ($e)
+            throw new RuntimeException(
+                'No se pudo conectar con la base de datos.',
                 (int) $e->getCode(),
                 $e
             );
@@ -47,7 +49,7 @@ class Conexion
     }
 
     /**
-     * Devuelve el objeto de conexión PDO.
+     * Devuelve el objeto PDO activo.
      */
     public function getConexion(): PDO
     {
@@ -59,7 +61,7 @@ class Conexion
     }
 
     /**
-     * Cierra la conexión con la base de datos.
+     * Cierra explícitamente la conexión PDO.
      */
     public function cerrarConexion(): void
     {
