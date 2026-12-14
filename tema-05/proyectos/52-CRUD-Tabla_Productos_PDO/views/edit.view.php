@@ -38,7 +38,7 @@
 
                     <div class="mb-3">
                         <label for="categoria_id" class="form-label">Categoría:</label>
-                        <select class="form-select" id="categoria_id" name="categoria_id" required>
+                        <select class="form-control combobox-toggle" id="categoria_id" name="categoria_id" required>
                             <?php foreach ($categorias as $catId => $catNombre): ?>
                                 <option
                                     value="<?= (int) $catId ?>"

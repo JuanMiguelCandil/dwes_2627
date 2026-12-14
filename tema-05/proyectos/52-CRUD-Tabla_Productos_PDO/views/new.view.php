@@ -28,7 +28,7 @@
                     <!-- Desplegable de categorías [id => nombre] -->
                     <div class="mb-3">
                         <label for="categoria_id" class="form-label">Categoría:</label>
-                        <select class="form-select" id="categoria_id" name="categoria_id" required>
+                        <select class="form-control combobox-toggle" id="categoria_id" name="categoria_id" required>
                             <option value="" selected disabled>Seleccione Categoría...</option>
                             <?php foreach ($categorias as $catId => $catNombre): ?>
                                 <option value="<?= (int) $catId ?>"><?= htmlspecialchars((string) $catNombre) ?></option>

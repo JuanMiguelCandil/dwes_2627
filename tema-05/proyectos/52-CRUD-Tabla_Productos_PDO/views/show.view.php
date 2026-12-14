@@ -17,32 +17,32 @@
                 <!-- Campos en modo solo lectura -->
                 <div class="mb-3">
                     <label class="form-label">Nombre:</label>
-                    <input type="text" class="form-control" value="<?= htmlspecialchars((string) $producto->nombre) ?>" readonly>
+                    <input type="text" class="form-control" value="<?= htmlspecialchars((string) $producto->nombre) ?>" disabled>
                 </div>
 
                 <div class="mb-3">
                     <label class="form-label">Descripción:</label>
-                    <input type="text" class="form-control" value="<?= htmlspecialchars((string) ($producto->descripcion ?? '')) ?>" readonly>
+                    <input type="text" class="form-control" value="<?= htmlspecialchars((string) ($producto->descripcion ?? '')) ?>" disabled>
                 </div>
 
                 <div class="mb-3">
                     <label class="form-label">Categoría:</label>
-                    <input type="text" class="form-control" value="<?= htmlspecialchars((string) $producto->categoria) ?>" readonly>
+                    <input type="text" class="form-control" value="<?= htmlspecialchars((string) $producto->categoria) ?>" disabled>
                 </div>
 
                 <div class="mb-3">
                     <label class="form-label">Etiquetas:</label>
-                    <input type="text" class="form-control" value="<?= htmlspecialchars((string) ($producto->etiquetas ?? 'Sin etiquetas')) ?>" readonly>
+                    <input type="text" class="form-control" value="<?= htmlspecialchars((string) ($producto->etiquetas ?? 'Sin etiquetas')) ?>" disabled>
                 </div>
 
                 <div class="mb-3">
                     <label class="form-label">Stock:</label>
-                    <input type="text" class="form-control" value="<?= htmlspecialchars((string) $producto->stock) ?>" readonly>
+                    <input type="text" class="form-control" value="<?= htmlspecialchars((string) $producto->stock) ?>" disabled>
                 </div>
 
                 <div class="mb-3">
                     <label class="form-label">Precio:</label>
-                    <input type="text" class="form-control" value="<?= number_format((float) $producto->precio, 2, ',', '.') ?> €" readonly>
+                    <input type="text" class="form-control" value="<?= number_format((float) $producto->precio, 2, ',', '.') ?> €" disabled>
                 </div>
 
                 <br>

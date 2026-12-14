@@ -1,4 +1,4 @@
--- Active: 1796742977355@@127.0.0.1@3306@dwes_tienda_pdo
+-- Active: 1789981282765@@127.0.0.1@3306@dwes_tienda_pdo
 
 /*
     Permite la creación de un usuario con privilegios restringidos:
@@ -12,8 +12,8 @@
         
 */
 USE dwes_tienda_pdo;
-CREATE USER 'user_dwes_pdo'@'localhost' IDENTIFIED BY '123456';
-GRANT SELECT, INSERT, UPDATE, DELETE ON dwes_tienda_pdo.* TO 'user_dwes_pdo'@'localhost';
+CREATE USER 'user_dwes_pdo2'@'localhost' IDENTIFIED BY '123456';
+GRANT SELECT, INSERT, UPDATE, DELETE ON dwes_tienda_pdo.* TO 'user_dwes_pdo2'@'localhost';
 flush privileges;
 
 select * from mysql.user;
