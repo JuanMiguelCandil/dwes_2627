@@ -71,15 +71,15 @@
                                 <!-- botones de acción -->
                                 <td>
                                     <!--  editar -->
-                                    <a href="edit.php?id=<?= $articulo->id ?>" class="btn btn-sm btn-primary">
+                                    <a href="edit.php?id=<?= $articulo->id ?>" class="btn-outline theme-primary">
                                         <i class="bi bi-pencil-square"></i>
                                     </a>
                                     <!--  borrar -->
-                                    <a href="delete.php?id=<?= $articulo->id ?>" class="btn btn-sm btn-danger">
+                                    <a href="delete.php?id=<?= $articulo->id ?>" class="btn-outline theme-danger">
                                         <i class="bi bi-trash"></i>
                                     </a>
                                     <!--  mostrar -->
-                                    <a href="show.php?id=<?= $articulo->id ?>" class="btn btn-sm btn-info">
+                                    <a href="show.php?id=<?= $articulo->id ?>" class="btn-outline theme-warning">
                                         <i class="bi bi-eye"></i>
                                     </a>
                                 </td>
